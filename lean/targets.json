@@ -24,6 +24,30 @@
           "value": "该猜想刻画哪些满足加法关系的三动作减法集会使友善与对抗约定产生不同的收益对，并给出首次出现差异的堆大小。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero and all heaps below the smallest move have terminal payoffs. A move that empties the heap is legal. An integral ratio has no strictly bracketing index and its outcome equality for all heaps is covered by the equivalence.",
+        "correspondence": {
+          "conclusion": "For each triple there is a discrepant heap exactly in the nonintegral case. The second conjunct requires a discrepancy at the given heap and equality of the outcome pairs at all smaller heaps.",
+          "correspondence": "Positivity of the smallest move justifies replacing the ratio test by nondivisibility and clearing the denominator in the index bounds. The additive equality identifies the two displayed forms of the predicted heap.",
+          "definitions": "Definition Two becomes one local outcome tabulation per symmetric profile. Each move switches the order of future payoffs and immediately credits the removed amount to the mover.",
+          "hypotheses": "The strictly increasing positive moves are bound universally, the largest is the sum of the other two, and the index for the least heap is subject to strict consecutive ratio bounds.",
+          "reviewer": "site-review-F4pPGGHQFOp5s4RaTzsSuFIrYLWFHbfz2hF67GQfmJE",
+          "scope": "The registration covers the complete numbered conjecture posed by Bhagat, Kulkarni, Larsson and Murali. The general zero-discrepancy classification is asked separately in Section Six, Problem Four.",
+          "source_statement": "Conjecture Fourteen on page twelve of the second arXiv version asks for both the existence criterion and the exact least discrepant heap for additive three-action rulesets."
+        },
+        "dependencies": "The frozen proposition imports only Mathlib. It uses natural-number recursion, basic list operations and arithmetic, and it defines the payoff selector and discrepancy locally.",
+        "domains": "Moves, heap sizes, payoff coordinates and the index are natural numbers. Only the heap and payoffs may be zero on admissible plays and strict ratio intervals force a positive index.",
+        "evidence": {
+          "audit_sha256": "7aebda1338b071e164a659a67e8dda82d77727b1e8d7ffb420c3ce3f2bd9c628",
+          "owner_pull_request": 1,
+          "proposal_sha256": "32376d46a4c7a8ab02739885273e9196a61541dc94bdd1b73c7aed64bc14a047"
+        },
+        "nonvacuity": "The paper reports a nonintegral additive instance with moves four, five and nine in Table Three. Positive ordered additive triples with an integral ratio also satisfy the outer hypotheses, for example moves one, two and three.",
+        "preparer": "site-publication-2c36ce0e736dfbecdd13859a0ac497998c59919d",
+        "reviewer": "site-review-F4pPGGHQFOp5s4RaTzsSuFIrYLWFHbfz2hF67GQfmJE",
+        "source_sha256": "5e3ee4d2c9745d46d62f507d8cb0d61233c394617203d060fb2e54ab3fed63c3",
+        "target_digest": "2f0d8b1b3a866ceb84db0bd8935b6032501ec880254e6d8b120b1c62bddb628b"
+      },
       "source": {
         "authors": [
           "Anjali Bhagat",
@@ -37,7 +61,7 @@
         "revision": "2c36ce0e736dfbecdd13859a0ac497998c59919d",
         "sha256": "5e3ee4d2c9745d46d62f507d8cb0d61233c394617203d060fb2e54ab3fed63c3"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2f0d8b1b3a866ceb84db0bd8935b6032501ec880254e6d8b120b1c62bddb628b"
     }
   }

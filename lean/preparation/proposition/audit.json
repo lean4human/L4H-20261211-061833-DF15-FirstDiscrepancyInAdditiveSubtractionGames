@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero moves, repeated sizes and nonadditive triples fall outside the Section Four hypothesis.",
+      "clause": "additive-ruleset",
+      "conclusion": "The list contains all three allowed moves exactly once. Enumeration order does not alter selection of the extremal payoff pair.",
+      "definitions": "The Lean names small, middle and large denote the paper's move sizes with subscripts three, two and one respectively.",
+      "dependencies": "The representation uses natural numbers, their order and addition, and a list of length three.",
+      "hypotheses": "All sizes are positive by positivity of the smallest and the two strict inequalities. The largest must equal the sum of the other two.",
+      "nonvacuity": "Table Three uses the admissible positive moves four, five and nine.",
+      "quantifiers": "The three move sizes are universally quantified and the subsequent heap conclusions apply separately to each qualified triple.",
+      "scope_and_credit": "Section Four, Figure Two and the paragraph before Conjecture Fourteen fix the ordering. The four paper authors pose the additive case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A move equal to the current heap is permitted and leaves heap zero. Larger moves are excluded.",
+      "clause": "heap-and-legal-moves",
+      "conclusion": "The filter retains precisely the available moves at the current positive heap. The base row covers heap zero separately.",
+      "definitions": "A legal move is a positive member of the ruleset that does not exceed the current heap size.",
+      "dependencies": "The selection uses List.filter and the decidable natural-number comparison.",
+      "hypotheses": "The outer ruleset hypotheses imply positive membership values. The filter also tests positivity directly.",
+      "nonvacuity": "At a heap equal to the smallest permitted move, that move is legal and has a zero continuation.",
+      "quantifiers": "For each convention the tabulation is defined at every natural heap and tests each move in the given list.",
+      "scope_and_credit": "Section One introduces nonnegative heap sizes and positive moves. Definition Two specifies the legal move set.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both heap zero and every positive heap below the smallest move yield zero in both coordinates.",
+      "clause": "terminal-payoff",
+      "conclusion": "The initial history row is the zero pair. At positive heaps with no candidates the fold returns its zero seed.",
+      "definitions": "The ordered pair records the mover's and the other player's future totals from the current heap.",
+      "dependencies": "The base case and the empty-list behavior of the fold implement the terminal value.",
+      "hypotheses": "The condition for this clause is absence of any legal positive move.",
+      "nonvacuity": "For the paper's example the rows for heaps zero through three give the terminal pair.",
+      "quantifiers": "For either symmetric convention the terminal clause applies at every heap with an empty set of legal actions.",
+      "scope_and_credit": "This is the terminal clause of Definition Two on page four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When a move empties the heap the last table entry supplies the terminal pair. The fallback for an absent index is unreachable on legal moves.",
+      "clause": "payoff-recurrence",
+      "conclusion": "The current mover gets the removed amount plus the continuation's second coordinate. The other player gets the continuation's first coordinate.",
+      "definitions": "The prior table runs from the immediately smaller heap down to zero. Its index equal to the move minus one selects the remaining heap.",
+      "dependencies": "The recurrence uses the local natural-number tabulation and list lookup. The two symmetric profiles are fixed by the paper's dual operation.",
+      "hypotheses": "The move is positive and at most the current heap. Its remaining heap and its table index are therefore in range.",
+      "nonvacuity": "Taking the smallest allowed move from a heap of that size gives that amount to the mover and zero to the other player.",
+      "quantifiers": "For each current heap and each legal move the recurrence uses the ordered outcome at the remaining heap under the same symmetric profile.",
+      "scope_and_credit": "Section One introduces accumulation by removal and Definition Two on pages four and five accounts for the swap of player roles.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If both coordinates tie the same ordered outcome results. Every legal candidate has positive first coordinate and outranks the fold seed.",
+      "clause": "tie-breaking",
+      "conclusion": "The selector maximizes the first coordinate in both cases. True then maximizes and false minimizes the second coordinate.",
+      "definitions": "The first coordinate belongs to the current mover. The second coordinate measures the other player's total.",
+      "dependencies": "The local selector uses natural-number comparisons, maximum and minimum, and the outcome folds that selector over all legal candidates.",
+      "hypotheses": "The second coordinate is compared only when the two first coordinates tie.",
+      "nonvacuity": "The payoff pairs at heap twenty-four of Table Three have equal first coordinates and unequal second coordinates.",
+      "quantifiers": "Both rules apply to all candidates from every heap. One fixed Boolean governs every turn in a tabulation.",
+      "scope_and_credit": "The directions follow the symmetric profiles in Definition Two. The frozen target uses those two profiles throughout the game.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Matching coordinates yield no discrepancy. Terminal heaps have equal zero pairs under both profiles.",
+      "clause": "pair-discrepancy",
+      "conclusion": "The predicate detects a difference regardless of the sign of the corresponding coordinate difference.",
+      "definitions": "A discrepancy is inequality of ordered payoff pairs, so either coordinate can witness it.",
+      "dependencies": "The comparison uses the two locally tabulated outcomes and inequality of products of natural numbers.",
+      "hypotheses": "Both calls have the same move list and heap, with only the symmetric tie-breaking profile changed.",
+      "nonvacuity": "At heap twenty-four Table Three displays a difference in the second coordinate alone.",
+      "quantifiers": "For every natural heap the comparison uses the same additive ruleset under both profiles.",
+      "scope_and_credit": "Section One point one defines coordinate discrepancies and Section Four asks about a difference between the symmetric outcomes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An exact integer ratio makes the right side false. A ratio strictly between consecutive integers lies in the other branch.",
+      "clause": "existence-equivalence",
+      "conclusion": "Nondivisibility implies some discrepant heap, and a discrepant heap implies nondivisibility. In the divisible case every heap has equal outcomes.",
+      "definitions": "The fraction is the ordinary ratio of the middle and smallest moves. Its integrality is divisibility of the middle move by the smallest.",
+      "dependencies": "The frozen expression uses natural-number divisibility and the local discrepancy predicate, with no truncating division.",
+      "hypotheses": "The smallest move is positive, so the ratio is defined. The strict order makes the ratio greater than one.",
+      "nonvacuity": "The ratio five over four in Table Three is nonintegral and the reported pairs at heap twenty-four differ.",
+      "quantifiers": "Under each admissible triple the left side existentially quantifies a natural heap and the equivalence has both directions.",
+      "scope_and_credit": "This equivalence is the first assertion of Conjecture Fourteen on page twelve, posed by the four paper authors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An integral ratio has no index satisfying the two strict bounds, and the preceding equivalence supplies its all-heaps conclusion.",
+      "clause": "first-discrepancy",
+      "conclusion": "The predicted heap itself gives a discrepancy and all strictly smaller heaps have equal outcomes. Substitution of the additive hypothesis gives the displayed second form.",
+      "definitions": "Multiplying the strict ratio bounds by the positive smallest move gives the two Lean inequalities. The index is unique in the nonintegral case.",
+      "dependencies": "The prediction uses natural-number addition, multiplication and order, together with the local discrepancy predicate.",
+      "hypotheses": "The sorted additive triple and both strict bounds are in force. Since the ratio exceeds one the natural index cannot be zero.",
+      "nonvacuity": "For moves four, five and nine the index is one. Table Three records equality through heap twenty-three and a difference at heap twenty-four.",
+      "quantifiers": "The clause applies to every natural index in the strict ratio interval and every natural heap below the resulting bound.",
+      "scope_and_credit": "This is the second assertion of Conjecture Fourteen on page twelve. The appendix illustrates a single choice of the ruleset.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "32376d46a4c7a8ab02739885273e9196a61541dc94bdd1b73c7aed64bc14a047",
+  "repository": "lean4human/L4H-20261211-061833-DF15-FirstDiscrepancyInAdditiveSubtractionGames",
+  "reviewer_operation": "site-review-F4pPGGHQFOp5s4RaTzsSuFIrYLWFHbfz2hF67GQfmJE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section One supplies positive removals, nonnegative heaps and accumulation. Pages four and five give the ordered payoff recurrence and the two symmetric tie-breaking rules. Section Four orders three moves and states both parts of Conjecture Fourteen. The target preserves the full additive hypothesis, both directions of the existence equivalence, the strict interval for the index, attainment at the predicted heap and absence of discrepancy at each smaller heap. Its first-heap expression is the first of the two equal forms in the paper. The authors' Table Three illustrates the claim for a single ruleset. Section Two's coordinatewise comparison and Section Six's classification and unilateral deviations are separately posed.",
+  "source_digest": "5e3ee4d2c9745d46d62f507d8cb0d61233c394617203d060fb2e54ab3fed63c3",
+  "target_id": "proposition"
+}
