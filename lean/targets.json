@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-061833-DF15-FirstDiscrepancyInAdditiveSubtractionGames",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $s_3,s_2,s_1$ be positive integers with $s_3<s_2<s_1$ and $s_1=s_3+s_2$, and take $S=\\{s_3,s_2,s_1\\}$. A heap $h$ has a discrepancy when the ordered payoff pairs $o_{\\mathrm{FvF}}(h)$ and $o_{\\mathrm{AvA}}(h)$ differ.\n\nConjecture Fourteen asserts that there is a heap with a discrepancy if and only if $\\frac{s_2}{s_3}$ is not an integer. In the noninteger case, let $n$ be the positive integer satisfying $n<\\frac{s_2}{s_3}<n+1$. The least heap with a discrepancy is\n$$\nh=(n+2)s_2+ns_1=ns_3+(2n+2)s_2.\n$$",
+          "title": "First discrepancy in additive subtraction games",
+          "value": "The conjecture classifies exactly which additive three-move subtraction sets give different payoffs under friendly and antagonistic tie-breaking, and predicts the first heap at which the outcomes diverge."
+        },
+        "zh": {
+          "statement": "设 $s_3,s_2,s_1$ 为正整数，满足 $s_3<s_2<s_1$ 和 $s_1=s_3+s_2$，并取减法集 $S=\\{s_3,s_2,s_1\\}$。若有序收益对 $o_{\\mathrm{FvF}}(h)$ 与 $o_{\\mathrm{AvA}}(h)$ 不同，则称堆 $h$ 存在收益差异。\n\n猜想十四断言，存在有收益差异的堆，当且仅当 $\\frac{s_2}{s_3}$ 不是整数。在比值为非整数时，令 $n$ 为满足 $n<\\frac{s_2}{s_3}<n+1$ 的正整数。出现收益差异的最小堆大小为\n$$\nh=(n+2)s_2+ns_1=ns_3+(2n+2)s_2.\n$$",
+          "title": "加法规则集下减法游戏的首次收益差异",
+          "value": "该猜想刻画哪些满足加法关系的三动作减法集会使友善与对抗约定产生不同的收益对，并给出首次出现差异的堆大小。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Anjali Bhagat",
+          "Tanmay Kulkarni",
+          "Urban Larsson",
+          "Divya Murali"
+        ],
+        "locator": "Section Four, page twelve, Conjecture Fourteen. Definition Two on pages four and five specifies the payoffs.",
+        "path": "README.md",
+        "prior_credit": "Anjali Bhagat, Tanmay Kulkarni, Urban Larsson, and Divya Murali pose the conjecture. Definition Two of their paper gives the outcome function, and Table Three in the appendix gives a worked example.",
+        "revision": "2c36ce0e736dfbecdd13859a0ac497998c59919d",
+        "sha256": "5e3ee4d2c9745d46d62f507d8cb0d61233c394617203d060fb2e54ab3fed63c3"
+      },
+      "state": "preparing",
+      "target_digest": "2f0d8b1b3a866ceb84db0bd8935b6032501ec880254e6d8b120b1c62bddb628b"
+    }
+  }
 }
