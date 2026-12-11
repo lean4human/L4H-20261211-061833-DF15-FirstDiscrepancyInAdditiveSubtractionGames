@@ -1,0 +1,120 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $s_3,s_2,s_1$ be positive integers with $s_3<s_2<s_1$ and $s_1=s_3+s_2$, and take $S=\\{s_3,s_2,s_1\\}$.",
+      "id": "additive-ruleset",
+      "lean_fragment": "  ∀ small middle large : Nat, 0 < small → small < middle → middle < large →\n    large = small + middle →\n    let moves := [small, middle, large]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The heap size $h$ is a nonnegative integer. From a heap of size $h$, a legal move removes $s\\in S$ with $s\\le h$.",
+      "id": "heap-and-legal-moves",
+      "lean_fragment": "      (fun smallerHeap previous =>\n        let currentHeap := smallerHeap + 1\n        let legal := moves.filter (fun move => decide (0 < move ∧ move ≤ currentHeap))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If there is no legal move, set $o_X(h)=(0,0)$.",
+      "id": "terminal-payoff",
+      "lean_fragment": "    let history := Nat.rec\n      (motive := fun _ => List (Nat × Nat))\n      [(0, 0)]\n      (fun smallerHeap previous =>\n        let currentHeap := smallerHeap + 1\n        let legal := moves.filter (fun move => decide (0 < move ∧ move ≤ currentHeap))\n        let candidates := legal.map (fun move =>\n          let continuation := (previous[move - 1]?).getD (0, 0)\n          (move + continuation.2, continuation.1))\n        candidates.foldl (choose friendly) (0, 0) :: previous)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A legal move $s$ with $o_X(h-s)=(a,b)$ gives the candidate pair $(s+b,a)$, since the roles exchange.",
+      "id": "payoff-recurrence",
+      "lean_fragment": "        let legal := moves.filter (fun move => decide (0 < move ∧ move ≤ currentHeap))\n        let candidates := legal.map (fun move =>\n          let continuation := (previous[move - 1]?).getD (0, 0)\n          (move + continuation.2, continuation.1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In both conventions, choose a candidate with the greatest first coordinate. Among these candidates, FvF chooses the greatest second coordinate and AvA chooses the least.",
+      "id": "tie-breaking",
+      "lean_fragment": "  let choose (friendly : Bool) (best candidate : Nat × Nat) : Nat × Nat :=\n    if best.1 < candidate.1 then candidate\n    else if candidate.1 < best.1 then best\n    else if friendly then (best.1, max best.2 candidate.2)\n    else (best.1, min best.2 candidate.2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A heap $h$ has a discrepancy when the ordered payoff pairs $o_{\\mathrm{FvF}}(h)$ and $o_{\\mathrm{AvA}}(h)$ differ.",
+      "id": "pair-discrepancy",
+      "lean_fragment": "    let discrepancy := fun heap : Nat => outcome moves true heap ≠ outcome moves false heap",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Conjecture Fourteen asserts that there is a heap with a discrepancy if and only if $\\frac{s_2}{s_3}$ is not an integer.",
+      "id": "existence-equivalence",
+      "lean_fragment": "    ((∃ heap : Nat, discrepancy heap) ↔ ¬ (small ∣ middle)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the noninteger case, let $n$ be the positive integer satisfying $n<\\frac{s_2}{s_3}<n+1$. The least heap with a discrepancy is\n$$\nh=(n+2)s_2+ns_1=ns_3+(2n+2)s_2.\n$$",
+      "id": "first-discrepancy",
+      "lean_fragment": "      ∀ n : Nat, n * small < middle → middle < (n + 1) * small →\n        let firstHeap := (n + 2) * middle + n * large\n        discrepancy firstHeap ∧ ∀ heap : Nat, heap < firstHeap → ¬ discrepancy heap",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2c36ce0e736dfbecdd13859a0ac497998c59919d",
+  "reading": {
+    "en": {
+      "contribution": "The proposed formalization specifies the legal moves, mover-relative payoffs and both tie-breaking conventions. It encodes existence of a discrepant heap exactly when the smallest move fails to divide the middle move, and requires that the predicted first heap attains the discrepancy with equality at every smaller heap.",
+      "credit": "Anjali Bhagat, Tanmay Kulkarni, Urban Larsson and Divya Murali pose Conjecture Fourteen in Section Four of the second version of their paper. Their Definition Two specifies the outcome and their appendix gives a worked example in Table Three.",
+      "motivation": "In a cumulative subtraction game, both players first maximize their own total. A tie can still affect what the other player receives. The additive three-move family asks when the two shared conventions ever change the payoff pair and how early the change can occur.",
+      "statement": "Let $s_3,s_2,s_1$ be positive integers with $s_3<s_2<s_1$ and $s_1=s_3+s_2$, and take $S=\\{s_3,s_2,s_1\\}$. A heap $h$ has a discrepancy when the ordered payoff pairs $o_{\\mathrm{FvF}}(h)$ and $o_{\\mathrm{AvA}}(h)$ differ.\n\nConjecture Fourteen asserts that there is a heap with a discrepancy if and only if $\\frac{s_2}{s_3}$ is not an integer. In the noninteger case, let $n$ be the positive integer satisfying $n<\\frac{s_2}{s_3}<n+1$. The least heap with a discrepancy is\n$$\nh=(n+2)s_2+ns_1=ns_3+(2n+2)s_2.\n$$",
+      "title": "First discrepancy in additive subtraction games"
+    },
+    "zh": {
+      "contribution": "此次形式化给出合法行动、按行动角色排序的收益对以及两种平局约定。它要求存在差异堆当且仅当最小取子数不能整除中间取子数，并要求预测的堆确实出现差异且所有更小的堆收益对相同。",
+      "credit": "Anjali Bhagat、Tanmay Kulkarni、Urban Larsson 和 Divya Murali在论文第二版第四节提出猜想十四。第二节的定义二规定收益函数，附录的表三展示了一个具体例子。",
+      "motivation": "在累积减法游戏中，两名玩家都先最大化自己的取子总数。自身收益相同时，行动选择仍可能改变对手收益。加法三动作规则集给出了一个具体问题，可以追问两种对称约定何时会改变收益对，以及差异最早何时出现。",
+      "statement": "设 $s_3,s_2,s_1$ 为正整数，满足 $s_3<s_2<s_1$ 和 $s_1=s_3+s_2$，并取减法集 $S=\\{s_3,s_2,s_1\\}$。若有序收益对 $o_{\\mathrm{FvF}}(h)$ 与 $o_{\\mathrm{AvA}}(h)$ 不同，则称堆 $h$ 存在收益差异。\n\n猜想十四断言，存在有收益差异的堆，当且仅当 $\\frac{s_2}{s_3}$ 不是整数。在比值为非整数时，令 $n$ 为满足 $n<\\frac{s_2}{s_3}<n+1$ 的正整数。出现收益差异的最小堆大小为\n$$\nh=(n+2)s_2+ns_1=ns_3+(2n+2)s_2.\n$$",
+      "title": "加法规则集下减法游戏的首次收益差异"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-061833-DF15-FirstDiscrepancyInAdditiveSubtractionGames",
+  "review_scope": {
+    "boundary_cases": "Zero and all heaps below the smallest move have terminal payoffs. A move that empties the heap is legal. An integral ratio has no strictly bracketing index and its outcome equality for all heaps is covered by the equivalence.",
+    "correspondence": {
+      "conclusion": "For each triple there is a discrepant heap exactly in the nonintegral case. The second conjunct requires a discrepancy at the given heap and equality of the outcome pairs at all smaller heaps.",
+      "correspondence": "Positivity of the smallest move justifies replacing the ratio test by nondivisibility and clearing the denominator in the index bounds. The additive equality identifies the two displayed forms of the predicted heap.",
+      "definitions": "Definition Two becomes one local outcome tabulation per symmetric profile. Each move switches the order of future payoffs and immediately credits the removed amount to the mover.",
+      "hypotheses": "The strictly increasing positive moves are bound universally, the largest is the sum of the other two, and the index for the least heap is subject to strict consecutive ratio bounds.",
+      "reviewer": "site-review-F4pPGGHQFOp5s4RaTzsSuFIrYLWFHbfz2hF67GQfmJE",
+      "scope": "The registration covers the complete numbered conjecture posed by Bhagat, Kulkarni, Larsson and Murali. The general zero-discrepancy classification is asked separately in Section Six, Problem Four.",
+      "source_statement": "Conjecture Fourteen on page twelve of the second arXiv version asks for both the existence criterion and the exact least discrepant heap for additive three-action rulesets."
+    },
+    "dependencies": "The frozen proposition imports only Mathlib. It uses natural-number recursion, basic list operations and arithmetic, and it defines the payoff selector and discrepancy locally.",
+    "domains": "Moves, heap sizes, payoff coordinates and the index are natural numbers. Only the heap and payoffs may be zero on admissible plays and strict ratio intervals force a positive index.",
+    "nonvacuity": "The paper reports a nonintegral additive instance with moves four, five and nine in Table Three. Positive ordered additive triples with an integral ratio also satisfy the outer hypotheses, for example moves one, two and three.",
+    "preparer": "site-publication-2c36ce0e736dfbecdd13859a0ac497998c59919d",
+    "reviewer": "site-review-F4pPGGHQFOp5s4RaTzsSuFIrYLWFHbfz2hF67GQfmJE",
+    "source_sha256": "5e3ee4d2c9745d46d62f507d8cb0d61233c394617203d060fb2e54ab3fed63c3",
+    "target_digest": "2f0d8b1b3a866ceb84db0bd8935b6032501ec880254e6d8b120b1c62bddb628b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Anjali Bhagat",
+      "Tanmay Kulkarni",
+      "Urban Larsson",
+      "Divya Murali"
+    ],
+    "locator": "Section Four, page twelve, Conjecture Fourteen. Definition Two on pages four and five specifies the payoffs.",
+    "path": "README.md",
+    "prior_credit": "Anjali Bhagat, Tanmay Kulkarni, Urban Larsson, and Divya Murali pose the conjecture. Definition Two of their paper gives the outcome function, and Table Three in the appendix gives a worked example.",
+    "revision": "2c36ce0e736dfbecdd13859a0ac497998c59919d",
+    "sha256": "5e3ee4d2c9745d46d62f507d8cb0d61233c394617203d060fb2e54ab3fed63c3"
+  },
+  "source_digest": "5e3ee4d2c9745d46d62f507d8cb0d61233c394617203d060fb2e54ab3fed63c3",
+  "sources": {
+    "README.md": {
+      "sha256": "5e3ee4d2c9745d46d62f507d8cb0d61233c394617203d060fb2e54ab3fed63c3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let choose (friendly : Bool) (best candidate : Nat × Nat) : Nat × Nat :=\n    if best.1 < candidate.1 then candidate\n    else if candidate.1 < best.1 then best\n    else if friendly then (best.1, max best.2 candidate.2)\n    else (best.1, min best.2 candidate.2)\n  let outcome (moves : List Nat) (friendly : Bool) (heap : Nat) : Nat × Nat :=\n    let history := Nat.rec\n      (motive := fun _ => List (Nat × Nat))\n      [(0, 0)]\n      (fun smallerHeap previous =>\n        let currentHeap := smallerHeap + 1\n        let legal := moves.filter (fun move => decide (0 < move ∧ move ≤ currentHeap))\n        let candidates := legal.map (fun move =>\n          let continuation := (previous[move - 1]?).getD (0, 0)\n          (move + continuation.2, continuation.1))\n        candidates.foldl (choose friendly) (0, 0) :: previous)\n      heap\n    history.headD (0, 0)\n  ∀ small middle large : Nat, 0 < small → small < middle → middle < large →\n    large = small + middle →\n    let moves := [small, middle, large]\n    let discrepancy := fun heap : Nat => outcome moves true heap ≠ outcome moves false heap\n    ((∃ heap : Nat, discrepancy heap) ↔ ¬ (small ∣ middle)) ∧\n      ∀ n : Nat, n * small < middle → middle < (n + 1) * small →\n        let firstHeap := (n + 2) * middle + n * large\n        discrepancy firstHeap ∧ ∀ heap : Nat, heap < firstHeap → ¬ discrepancy heap\n",
+    "state": "preparing",
+    "target_digest": "2f0d8b1b3a866ceb84db0bd8935b6032501ec880254e6d8b120b1c62bddb628b"
+  },
+  "target_id": "proposition"
+}
